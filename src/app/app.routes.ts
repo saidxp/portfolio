@@ -4,42 +4,37 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./pages/home/home.component').then(m => m.HomeComponent),
-    title: 'Gurpreet Singh — Software Engineer'
+    title: 'Said Oubaaisse — Go Backend Developer'
   },
   {
     path: 'projects',
     loadComponent: () => import('./pages/work/work.component').then(m => m.WorkComponent),
-    title: 'Projects — Gurpreet Singh'
+    title: 'Projects — Said Oubaaisse'
   },
   {
     path: 'projects/:id',
     loadComponent: () => import('./pages/project-detail/project-detail.component').then(m => m.ProjectDetailComponent),
-    title: 'Project Case Study — Gurpreet Singh'
+    title: 'Project Case Study — Said Oubaaisse'
   },
   {
     path: 'skills',
     loadComponent: () => import('./pages/skills/skills.component').then(m => m.SkillsComponent),
-    title: 'Skills & Stack — Gurpreet Singh'
+    title: 'Skills & Stack — Said Oubaaisse'
   },
   {
     path: 'experience',
     loadComponent: () => import('./pages/experience/experience.component').then(m => m.ExperienceComponent),
-    title: 'Experience — Gurpreet Singh'
-  },
-  {
-    path: 'achievements',
-    loadComponent: () => import('./pages/achievements/achievements.component').then(m => m.AchievementsComponent),
-    title: 'Achievements & Proof — Gurpreet Singh'
+    title: 'My Journey — Said Oubaaisse'
   },
   {
     path: 'about',
     loadComponent: () => import('./pages/about/about.component').then(m => m.AboutComponent),
-    title: 'About — Gurpreet Singh'
+    title: 'About — Said Oubaaisse'
   },
   {
     path: 'contact',
     loadComponent: () => import('./pages/contact/contact.component').then(m => m.ContactComponent),
-    title: 'Contact — Gurpreet Singh'
+    title: 'Contact — Said Oubaaisse'
   },
 
   // Aliases and backward-compatible redirects

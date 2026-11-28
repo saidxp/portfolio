@@ -31,38 +31,35 @@ fs.cpSync(astroDist, targetDocs, { recursive: true });
 console.log(`Creating /english/ compatibility mirror at ${targetEnglish}...`);
 fs.cpSync(astroDist, targetEnglish, { recursive: true });
 
-// 3. Ensure _redirects file is placed in publish root
-const redirectsContent = `# Netlify Redirects for Dual-App Deployment
-# 1. Aliases & Redirects for Documentation Portal
-/docs  /docs/  301!
-/docs/*  /docs/:splat  200
-/english  /docs/  301!
-/english/*  /docs/:splat  200
-/documentation  /docs/  301!
-/documentation/*  /docs/:splat  200
-/kb  /docs/  301!
-/kb/*  /docs/:splat  200
-/knowledge-base  /docs/  301!
-/knowledge-base/*  /docs/:splat  200
-/roadmap/*  /docs/roadmap/:splat  301
-/modules/*  /docs/modules/:splat  301
-/notes/*  /docs/notes/:splat  301
-/reference/*  /docs/reference/:splat  301
-/getting-started/*  /docs/getting-started/:splat  301
-/learning-path/*  /docs/learning-path/:splat  301
-/progress/*  /docs/progress/:splat  301
-/resources/*  /docs/resources/:splat  301
-/speaking/*  /docs/speaking/:splat  301
-/pronunciation/*  /docs/pronunciation/:splat  301
-/vocabulary/*  /docs/vocabulary/:splat  301
-/grammar/*  /docs/grammar/:splat  301
-/professional/*  /docs/professional/:splat  301
-/practice/*  /docs/practice/:splat  301
+const redirectsContent = `# Cloudflare Workers redirects
 
-# 2. Angular SPA Fallback for all other routes
-/*  /index.html  200
+# Documentation entry points
+/docs /docs/ 301
+/english /docs/ 301
+/english/* /docs/:splat 200
+/documentation /docs/ 301
+/documentation/* /docs/:splat 200
+/kb /docs/ 301
+/kb/* /docs/:splat 200
+/knowledge-base /docs/ 301
+/knowledge-base/* /docs/:splat 200
+
+# Documentation section redirects
+/roadmap/* /docs/roadmap/:splat 301
+/modules/* /docs/modules/:splat 301
+/notes/* /docs/notes/:splat 301
+/reference/* /docs/reference/:splat 301
+/getting-started/* /docs/getting-started/:splat 301
+/learning-path/* /docs/learning-path/:splat 301
+/progress/* /docs/progress/:splat 301
+/resources/* /docs/resources/:splat 301
+/speaking/* /docs/speaking/:splat 301
+/pronunciation/* /docs/pronunciation/:splat 301
+/vocabulary/* /docs/vocabulary/:splat 301
+/grammar/* /docs/grammar/:splat 301
+/professional/* /docs/professional/:splat 301
+/practice/* /docs/practice/:splat 301
 `;
-
 const redirectsPath = path.join(angularDist, '_redirects');
 fs.writeFileSync(redirectsPath, redirectsContent, 'utf-8');
 console.log(`Wrote _redirects file to ${redirectsPath}`);

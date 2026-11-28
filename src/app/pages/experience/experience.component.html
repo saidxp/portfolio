@@ -1,4 +1,4 @@
-<!-- Dedicated Professional Experience Record: Full-Length Cards -->
+<!-- My Journey — chronological development story -->
 <div class="page-shell">
   <div class="editorial-container">
 
@@ -6,93 +6,122 @@
     <header class="editorial-header">
       <div class="editorial-header-grid">
         <div class="header-col-label">
-          <span class="editorial-meta-label">EXPERIENCE</span>
+          <span class="editorial-meta-label">MY JOURNEY</span>
         </div>
         <div class="header-col-content">
-          <h1 class="page-heading">Work &amp; Professional History</h1>
+          <h1 class="page-heading">From curiosity to systems thinking.</h1>
           <p class="page-lead">
-            A chronological record of engineering positions, core technical responsibilities, and systems delivered in production environments.
+            A chronological story of how a childhood question — <em>how does this machine actually work?</em> —
+            led me through programming, computer science, and full-stack development, one project at a time.
           </p>
         </div>
       </div>
+
+      <nav class="journey-map" aria-labelledby="journey-map-heading">
+        <div class="journey-map-intro">
+          <h2 id="journey-map-heading">Journey at a glance</h2>
+          <p>Choose a stop to read its chapter.</p>
+        </div>
+        <ol class="journey-map-route" role="list">
+          <li *ngFor="let milestone of milestones; let i = index">
+            <a class="journey-map-stop" [routerLink]="[]" [fragment]="milestone.id">
+              <span class="journey-map-marker" aria-hidden="true">{{ i + 1 | number:'2.0-0' }}</span>
+              <span class="journey-map-era">{{ milestone.era }}</span>
+              <span class="journey-map-label">{{ milestone.mapLabel }}</span>
+            </a>
+          </li>
+        </ol>
+      </nav>
     </header>
 
     <div class="editorial-rule"></div>
 
-    <!-- Full Length Experience Cards List -->
-    <div class="experience-cards-full-list">
-      <article class="experience-card-full" *ngFor="let exp of experiences; let i = index">
-        
-        <!-- Card Header Bar -->
-        <div class="exp-card-header">
-          <div class="exp-card-role-group">
-            <div class="exp-badge-row">
-              <span class="exp-order-badge">0{{ i + 1 }}</span>
-              <span class="exp-status-chip" [class.current-chip]="exp.period.includes('Present')">
-                {{ exp.period.includes('Present') ? 'CURRENT POSITION' : 'PREVIOUS POSITION' }}
-              </span>
-            </div>
-            <h2 class="exp-card-role-title">{{ exp.role }}</h2>
-            <div class="exp-card-company-line">
-              <span class="exp-card-company">{{ exp.company }}</span>
-              <span class="exp-card-dot">·</span>
-              <span class="exp-card-location">{{ exp.location }}</span>
-            </div>
-          </div>
+    <!-- Timeline -->
+    <ol class="journey-timeline">
+      <li class="journey-milestone" *ngFor="let milestone of milestones; let i = index"
+          [style.--milestone-index]="i">
 
-          <div class="exp-card-period-tag">
-            <span class="exp-period-text">{{ exp.period }}</span>
-          </div>
+        <!-- Spine node + era -->
+        <div class="journey-milestone-head">
+          <span class="journey-era">{{ milestone.era }}</span>
+          <span class="journey-node" aria-hidden="true"></span>
         </div>
 
-        <div class="exp-card-divider"></div>
+        <!-- Milestone body -->
+        <article class="journey-card">
+          <div class="journey-phase">{{ milestone.phase }}</div>
+          <h2 class="journey-title" [id]="milestone.id" tabindex="-1">{{ milestone.title }}</h2>
+          <p class="journey-narrative">{{ milestone.narrative }}</p>
 
-        <!-- Card Body Content -->
-        <div class="exp-card-body">
-          <p class="exp-card-summary">{{ exp.summary }}</p>
-
-          <div class="exp-card-grid-split">
-            <!-- Key Responsibilities Column -->
-            <div class="exp-details-col">
-              <div class="exp-subheading">KEY RESPONSIBILITIES &amp; DELIVERIES</div>
-              <ul class="exp-bullets-list">
-                <li *ngFor="let r of exp.responsibilities">{{ r }}</li>
-              </ul>
-            </div>
-
-            <!-- Tech Stack & Impact Column -->
-            <div class="exp-tech-impact-col">
-              <div class="exp-subheading">TECHNOLOGY STACK</div>
-              <div class="exp-tech-chips-row">
-                <span class="exp-tech-chip" *ngFor="let t of exp.technologies">
-                  <tech-icon [name]="t"></tech-icon>
-                  <span>{{ t }}</span>
-                </span>
-              </div>
-
-              <div class="exp-impact-card" *ngIf="exp.impact">
-                <span class="exp-impact-label">KEY OUTCOME / IMPACT</span>
-                <p class="exp-impact-text">{{ exp.impact }}</p>
+          <!-- Project list (for phases with projects) -->
+          <div class="journey-projects" *ngIf="milestone.projects && milestone.projects.length">
+            <div class="journey-subheading">Projects &amp; concepts introduced</div>
+            <div class="journey-project-list">
+              <div class="journey-project-item"
+                   [class.journey-project-featured]="project.featured"
+                   *ngFor="let project of milestone.projects">
+                <div class="journey-project-meta">
+                  <a *ngIf="project.github as url; else plainProjectName" [href]="url"
+                     class="journey-project-name journey-repo-link" target="_blank" rel="noopener noreferrer"
+                     [attr.aria-label]="project.name + ' on GitHub (opens in a new tab)'">
+                    {{ project.name }} <span aria-hidden="true">↗</span>
+                  </a>
+                  <ng-template #plainProjectName><span class="journey-project-name">{{ project.name }}</span></ng-template>
+                  <span class="journey-project-badge" *ngIf="project.badge">{{ project.badge }}</span>
+                </div>
+                <p class="journey-project-summary">{{ project.summary }}</p>
+                <div class="journey-concept-row">
+                  <span class="journey-concept-chip" *ngFor="let concept of project.concepts">{{ concept }}</span>
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-      </article>
-    </div>
+          <!-- Stage progression (for multi-stage chapters) -->
+          <ol class="journey-stage-list" *ngIf="milestone.stages?.length"
+              role="list" [attr.aria-label]="milestone.title + ' stages'">
+            <li class="journey-stage" *ngFor="let stage of milestone.stages">
+              <span class="journey-stage-number" aria-hidden="true">{{ stage.number }}</span>
+              <div>
+                <h3 class="journey-stage-title">
+                  <span class="journey-stage-label">{{ stage.label }}</span>
+                  {{ stage.title }}
+                </h3>
+                <p class="journey-stage-narrative">{{ stage.narrative }}</p>
+                <div class="journey-concept-row">
+                  <span class="journey-concept-chip" *ngFor="let concept of stage.concepts">{{ concept }}</span>
+                  <a *ngIf="stage.repository as repo" [href]="repo.github"
+                     class="journey-project-name journey-repo-link" target="_blank" rel="noopener noreferrer"
+                     [attr.aria-label]="repo.name + ' on GitHub (opens in a new tab)'">
+                    {{ repo.name }} on GitHub <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            </li>
+          </ol>
 
-    <!-- Closing Action -->
-    <div class="page-footer-cta">
-      <div class="cta-inner">
-        <div>
-          <span class="editorial-meta-label">NEXT</span>
-          <div class="cta-title">Review verified credentials &amp; certifications</div>
-        </div>
-        <a routerLink="/achievements" class="editorial-action-link">
-          <span>View Achievements</span>
-          <span class="action-arrow">→</span>
-        </a>
-      </div>
+          <!-- Phase-level concepts -->
+          <div class="journey-concept-row" *ngIf="milestone.concepts && milestone.concepts.length">
+            <span class="journey-concept-chip" *ngFor="let concept of milestone.concepts">{{ concept }}</span>
+          </div>
+
+          <!-- Insight / turning point -->
+          <div class="journey-insight">
+            <span class="journey-insight-label">What I learned</span>
+            <p class="journey-insight-text">{{ milestone.insight }}</p>
+          </div>
+        </article>
+      </li>
+    </ol>
+
+    <div class="editorial-rule"></div>
+
+    <!-- Closing -->
+    <div class="journey-close">
+      <p class="journey-close-text">
+        This journey is ongoing. Every project continues to answer the same question I started with —
+        only now I can build the systems I once only wondered about.
+      </p>
     </div>
 
   </div>

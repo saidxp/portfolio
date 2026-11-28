@@ -17,9 +17,8 @@ export interface ContactFormData {
   templateUrl: './contact.component.html'
 })
 export class ContactComponent {
-  primaryEmail = 'work.gurpreetsw@gmail.com';
-  primaryPhone = '+91 93768 47944';
-  telPhone = '+919376847944';
+  primaryEmail = 'aissoulhen@gmail.com';
+  primaryPhone = '';
 
   copiedEmail = false;
   copiedPhone = false;
@@ -38,37 +37,23 @@ export class ContactComponent {
   channels = [
     {
       label: 'Email',
-      value: 'work.gurpreetsw@gmail.com',
-      action: 'mailto:work.gurpreetsw@gmail.com',
+      value: 'aissoulhen@gmail.com',
+      action: 'mailto:aissoulhen@gmail.com',
       icon: 'email',
       copyable: true
     },
     {
-      label: 'Phone / WhatsApp',
-      value: '+91 93768 47944',
-      action: 'tel:+919376847944',
-      icon: 'phone',
-      copyable: true
-    },
-    {
       label: 'LinkedIn',
-      value: 'linkedin.com/in/gurpreet-singh57',
-      action: 'https://www.linkedin.com/in/gurpreet-singh57/',
+      value: 'linkedin.com/in/your-profile',
+      action: '#',
       icon: 'linkedin',
       copyable: false
     },
     {
       label: 'GitHub',
-      value: 'github.com/Gurry-12',
-      action: 'https://github.com/Gurry-12',
+      value: 'github.com/your-username',
+      action: '#',
       icon: 'github',
-      copyable: false
-    },
-    {
-      label: 'Codolio',
-      value: 'codolio.com/profile/Guriii',
-      action: 'https://codolio.com/profile/Guriii',
-      icon: 'codolio',
       copyable: false
     }
   ];
@@ -161,7 +146,7 @@ export class ContactComponent {
       this.formData.subject ? `[Portfolio] ${this.formData.subject}` : `[Portfolio Inquiry] From ${this.formData.name}`
     );
     const body = encodeURIComponent(
-      `Hello Gurpreet,\n\n${this.formData.message}\n\n---\nSender Details:\nName: ${this.formData.name}\nEmail: ${this.formData.email}`
+      `Hello Said,\n\n${this.formData.message}\n\n---\nSender Details:\nName: ${this.formData.name}\nEmail: ${this.formData.email}`
     );
     return `mailto:${this.primaryEmail}?subject=${subject}&body=${body}`;
   }

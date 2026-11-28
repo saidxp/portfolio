@@ -11,7 +11,7 @@
         <div class="header-col-content">
           <h1 class="page-heading">Selected Engineering Work</h1>
           <p class="page-lead">
-            Production-grade backend systems, domain lifecycle managers, and high-concurrency relational architectures.
+            Software systems I designed and built hands-on, from backend services and APIs to user interfaces, real-time communication, databases, and infrastructure.
           </p>
         </div>
       </div>
@@ -26,6 +26,7 @@
         *ngFor="let cat of categories" 
         class="filter-pill-btn" 
         [class.active]="selectedCategory === cat.id"
+        [attr.aria-pressed]="selectedCategory === cat.id"
         (click)="setCategory(cat.id)"
       >
         <span>{{ cat.label }}</span>
@@ -44,7 +45,7 @@
         <div class="flashcard-top-bar">
           <div class="flashcard-id-tag">
             <span class="card-num-badge">CARD #0{{ i + 1 }}</span>
-            <span class="card-year-tag">{{ p.year }}</span>
+            <span class="card-year-tag" *ngIf="p.year">{{ p.year }}</span>
           </div>
           <div class="flashcard-cat-badge">
             <span class="tier-badge" *ngIf="p.tier === 1">TIER 1 CASE STUDY</span>

@@ -19,63 +19,78 @@ export class SkillsComponent {
   skillGroups: SkillGroup[] = [
     {
       category: 'LANGUAGES',
-      description: 'Core languages used for backend services, algorithmic problem solving, and scripting.',
+      description: 'Languages I have written production-style code in across backend, systems, and frontend work.',
       items: [
-        { name: 'Java 17', note: 'Primary enterprise language (OOP, Streams, Concurrency)' },
-        { name: 'SQL', note: 'Relational query design, indexing, and execution plans' },
-        { name: 'Python', note: 'Backend scripting, Flask APIs, and algorithmic prototypes' },
-        { name: 'C#', note: 'ASP.NET Core REST API development' },
-        { name: 'TypeScript / JavaScript', note: 'Angular integration and frontend state' }
+        { name: 'Go', note: 'HTTP servers, TCP chat, goroutines, channels — Forum, Net-Cat, Social Network' },
+        { name: 'JavaScript', note: 'Browser SPAs, WebSocket clients, a custom virtual DOM framework' },
+        { name: 'TypeScript', note: 'This portfolio — strict types, standalone Angular components' },
+        { name: 'Java 17', note: 'Spring Boot REST APIs, JPA repositories, JWT auth — 01-Blog' },
+        { name: 'C', note: 'Memory layout, pointers, and algorithmic foundations' },
+        { name: 'Rust', note: '0-Shell — process spawning, stdin/stdout piping, builtins' }
       ]
     },
     {
-      category: 'BACKEND & FRAMEWORKS',
-      description: 'Frameworks and runtimes for building resilient, layered web services.',
+      category: 'BACKEND & NETWORKING',
+      description: 'How I build services that talk to browsers, terminals, and each other.',
       items: [
-        { name: 'Spring Boot 3', note: 'Service layer orchestration, Dependency Injection, Auto-configuration' },
-        { name: 'Spring Security', note: 'Stateless JWT filters, authorization rules, and role hierarchies' },
-        { name: 'Spring Data JPA / Hibernate', note: 'Entity lifecycle, JPQL queries, caching, and transactions' },
-        { name: 'ASP.NET Core 8', note: 'Clean Architecture, middleware pipelines, and EF Core' },
-        { name: 'RESTful API Architecture', note: 'HTTP status semantics, DTO boundaries, and versioning' }
+        { name: 'Go net/http', note: 'REST endpoints, static file servers, cookie sessions — Forum, Real-Time Forum' },
+        { name: 'WebSockets', note: 'Live chat delivery and in-game state broadcast — Real-Time Forum, Bomberman DOM' },
+        { name: 'TCP Sockets', note: 'Net-Cat — one goroutine per client, room-scoped message dispatch' },
+        { name: 'Goroutines & Channels', note: 'Lightweight concurrency bounded by a buffered admission channel' },
+        { name: 'REST API Design', note: 'Resource-oriented routes, DTO boundaries, status semantics' },
+        { name: 'Session & JWT Auth', note: 'Cookie-backed forum sessions; JWT filters in Spring Security' }
       ]
     },
     {
-      category: 'DATABASES & PERSISTENCE',
-      description: 'Relational storage engines, transaction management, and query optimization.',
+      category: 'FRONTEND',
+      description: 'What I use to turn backend data into a browser interface.',
       items: [
-        { name: 'Microsoft SQL Server', note: 'Stored procedures, indexing strategies, and locking behavior' },
-        { name: 'PostgreSQL', note: 'ACID transaction control, constraints, and JSONB queries' },
-        { name: 'MySQL', note: 'Relational schema design and foreign key integrity' },
-        { name: 'Query Optimization', note: 'Index analysis, eliminating N+1 queries, and connection pooling' }
+        { name: 'Angular', note: 'Standalone components, lazy routes, typed data models — this portfolio, 01-Blog' },
+        { name: 'Go html/template', note: 'Server-rendered HTML from SQLite rows — Forum' },
+        { name: 'Vanilla JavaScript', note: 'SPA routing, chat clients, and a game loop — Real-Time Forum, Make Your Game' },
+        { name: 'Custom Virtual DOM', note: 'useState/useEffect-style hooks, diffing, microtask scheduling — Mini Framework' },
+        { name: 'Canvas & Game Loop', note: 'requestAnimationFrame-driven movement, collisions, and enemies — Make Your Game' }
       ]
     },
     {
-      category: 'SECURITY & ARCHITECTURE',
-      description: 'Defensive engineering, access control boundaries, and architectural patterns.',
+      category: 'DATABASES',
+      description: 'Storage I have used to persist real application state.',
       items: [
-        { name: 'Stateless JWT Authentication', note: 'Token signing, claims validation, and blacklisting' },
-        { name: 'Role-Based Access Control (RBAC)', note: 'Granular resource permissions and method-level security' },
-        { name: 'Finite State Machines', note: 'Deterministic lifecycle transitions and invariant enforcement' },
-        { name: 'Layered / Clean Architecture', note: 'Decoupled domain models, service rules, and repository interfaces' }
+        { name: 'SQLite', note: 'Embedded storage for Forum, Real-Time Forum, and Net-Cat transcripts' },
+        { name: 'PostgreSQL', note: 'Relational schema, constraints, and migrations — 01-Blog' },
+        { name: 'SQL Query Design', note: 'Paginated chat history, ownership checks, and join-based feeds' }
       ]
     },
     {
-      category: 'TOOLS & DEVOPS',
-      description: 'Development tooling, automated testing, and version control.',
+      category: 'SYSTEMS & INFRASTRUCTURE',
+      description: 'Hands-on lab work from my Debian and networking chapters.',
       items: [
-        { name: 'Git & GitHub', note: 'Feature branching, pull requests, and commit discipline' },
-        { name: 'Docker', note: 'Containerization for localized reproducible service testing' },
-        { name: 'JUnit 5 & Mockito', note: 'Unit and integration testing of business logic' },
-        { name: 'Postman & Swagger / OpenAPI', note: 'API contract definition, verification, and documentation' }
+        { name: 'Linux / Debian', note: 'Users, permissions, LVM, PAM, and SSH key-based access' },
+        { name: 'Networking', note: 'TCP/IP, DHCP, DNS, routing, NAT, and firewall policy in a two-subnet lab' },
+        { name: 'Bastion Access', note: 'ProxyJump chaining to reach private hosts securely' },
+        { name: 'Nginx', note: 'Reverse proxying services behind a single entry point' },
+        { name: 'Docker', note: 'Composing multi-service local environments — Social Network' },
+        { name: 'Vagrant / VirtualBox', note: 'Reproducible VMs for systems practice' }
+      ]
+    },
+    {
+      category: 'TOOLS & PRACTICE',
+      description: 'Day-to-day tooling and how I verify my own work.',
+      items: [
+        { name: 'Git & GitHub', note: 'Feature branching and committed project history across 14 repositories' },
+        { name: 'Make', note: 'Build targets for Go projects — Real-Time Forum, Forum' },
+        { name: 'Node.js / npm', note: 'WebSocket servers, bundling, and dependency management' },
+        { name: 'Netcat', note: 'Manual TCP probing and the basis of the Net-Cat chat server' },
+        { name: 'Testing by Hand', note: 'Two-account chat checks, terminal clients, and browser verification' }
       ]
     },
     {
       category: 'CURRENT FOCUS',
-      description: 'Active technical deep-dives and continuous engineering practice.',
+      description: 'What I am actively deepening as I apply for Go backend roles.',
       items: [
-        { name: 'Data Structures & Algorithms', note: '600+ solved problems across LeetCode & CodeChef' },
-        { name: 'High-Concurrency Backend Systems', note: 'Thread safety, optimistic locking, and idempotent transactions' },
-        { name: 'Distributed Systems Patterns', note: 'Event-driven communication, message queues, and partitioning' }
+        { name: 'Concurrent Go Services', note: 'Goroutine scheduling, channel coordination, and bounded admission' },
+        { name: 'Distributed Architecture', note: 'Service boundaries, shared nothing, and request lifecycle — Social Network' },
+        { name: 'Algorithms in C', note: 'Pathfinding and graph problems — Lem-in' }
       ]
     }
   ];

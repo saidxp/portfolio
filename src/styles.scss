@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GURPREET SINGH — EDITORIAL ENGINEERING DESIGN SYSTEM
+   SAID OUBAAISSE — EDITORIAL ENGINEERING DESIGN SYSTEM
    Principles: Typography · Grid · Spacing · Alignment · Hierarchy · Restraint
    ========================================================================== */
 
@@ -2539,6 +2539,106 @@ button {
   }
 }
 
+.about-contribution {
+  margin-block-start: clamp(var(--space-6), 7vw, var(--space-7));
+  padding: clamp(var(--space-3), 4vw, var(--space-6));
+  background: var(--surface);
+  border: 1px solid var(--border-dim);
+  border-top: 2px solid var(--accent);
+  border-radius: var(--radius-sm);
+
+  .editorial-meta-label {
+    color: var(--accent-hover);
+  }
+
+  > h2 {
+    margin-block: var(--space-1) var(--space-2);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    text-wrap: balance;
+  }
+}
+
+.about-contribution-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(var(--space-4), 4vw, var(--space-6));
+  margin-block-start: var(--space-5);
+
+  @media (max-width: 768px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.about-contribution-principles {
+  margin: 0;
+
+  dt {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0.25rem 0 var(--space-3);
+    color: var(--text-secondary);
+  }
+
+  dd:last-child {
+    margin-block-end: 0;
+  }
+}
+
+.about-contribution-areas {
+  margin: 0;
+  padding-inline-start: var(--space-4);
+  color: var(--text-secondary);
+
+  li + li {
+    margin-block-start: var(--space-1);
+  }
+
+  li::marker {
+    color: var(--accent);
+  }
+}
+
+.about-contribution-lifecycle {
+  margin-block-start: var(--space-5);
+  padding-block-start: var(--space-4);
+  border-top: 1px solid var(--border-dim);
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+  }
+
+  li {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-1);
+  }
+
+  li span {
+    color: var(--accent-hover);
+  }
+}
+
+.about-contribution-contact {
+  margin-block-start: var(--space-5);
+  padding-block-start: var(--space-4);
+  border-top: 1px solid var(--border-dim);
+
+  p {
+    margin: var(--space-1) 0 0;
+  }
+}
+
 .edu-spec-banner {
   display: flex;
   align-items: center;
@@ -3061,7 +3161,510 @@ button {
 }
 
 /* ==========================================================================
-   15. REDUCED MOTION PREFERENCE
+   15. MY JOURNEY — CHRONOLOGICAL TIMELINE
+   ========================================================================== */
+.journey-map {
+  --map-marker: 1.875rem;
+  margin-block-start: var(--space-5);
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.journey-map-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem var(--space-3);
+
+  h2 { font-size: 1.125rem; }
+  p { margin: 0; font-size: 0.875rem; }
+}
+
+.journey-map-route {
+  display: grid;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    position: relative;
+    min-inline-size: 0;
+  }
+
+  > li::before {
+    content: '';
+    position: absolute;
+    background: var(--border-hover);
+    pointer-events: none;
+  }
+}
+
+.journey-map-stop {
+  position: relative;
+  display: grid;
+  min-block-size: 2.75rem;
+  align-items: center;
+  border-radius: var(--radius-sm);
+  line-height: 1.35;
+
+  &:hover .journey-map-label,
+  &:focus-visible .journey-map-label {
+    color: var(--accent-hover);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+.journey-map-marker {
+  display: grid;
+  place-items: center;
+  inline-size: var(--map-marker);
+  block-size: var(--map-marker);
+  border: 1px solid var(--border-hover);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent-hover);
+  font: 600 0.75rem/1 var(--font-mono);
+}
+
+.journey-map-route > li:last-child .journey-map-marker {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-inverse);
+}
+
+.journey-map-era {
+  color: var(--text-secondary);
+  font: 500 0.75rem/1.4 var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.journey-map-label {
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 64rem) {
+  .journey-map-route {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+
+    > li::before { inset-inline: 0; inset-block-start: calc(var(--map-marker) / 2); block-size: 1px; }
+    > li:first-child::before { inset-inline-start: 50%; }
+    > li:last-child::before { inset-inline-end: 50%; }
+  }
+
+  .journey-map-stop {
+    height: 100%;
+    grid-template-rows: var(--map-marker) auto 1fr;
+    align-items: start;
+    justify-items: center;
+    gap: 0.35rem;
+    padding-inline: 0.25rem;
+    text-align: center;
+  }
+}
+
+@media (width < 64rem) {
+  .journey-map-route {
+    > li::before { inset-block: 0; inset-inline-start: calc(var(--map-marker) / 2); inline-size: 1px; }
+    > li:first-child::before { inset-block-start: 50%; }
+    > li:last-child::before { inset-block-end: 50%; }
+  }
+
+  .journey-map-stop {
+    grid-template-columns: var(--map-marker) clamp(5.5rem, 20vw, 7.5rem) minmax(0, 1fr);
+    column-gap: clamp(0.5rem, 2vw, 1rem);
+  }
+}
+
+.journey-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+/* Vertical spine running through the timeline */
+.journey-timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--border-dim) 6%,
+    var(--border-dim) 94%,
+    transparent 100%
+  );
+}
+
+@media (min-width: 769px) {
+  .journey-timeline::before {
+    left: 200px;
+  }
+}
+
+.journey-milestone {
+  position: relative;
+  margin-bottom: var(--space-7);
+  animation: journey-fade-up 0.7s var(--ease-editorial) both;
+  animation-delay: calc(var(--milestone-index, 0) * 90ms);
+}
+
+.journey-milestone:last-child {
+  margin-bottom: 0;
+}
+
+@keyframes journey-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.journey-milestone-head {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+@media (min-width: 769px) {
+  .journey-milestone-head {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 2rem;
+    margin-bottom: 0;
+  }
+}
+
+.journey-era {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-hover);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+@media (min-width: 769px) {
+  .journey-era {
+    text-align: right;
+    padding-right: 1.5rem;
+  }
+}
+
+/* Node on the spine */
+.journey-node {
+  display: none;
+}
+
+@media (min-width: 769px) {
+  .journey-node {
+    display: block;
+    position: absolute;
+    left: 200px;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--canvas);
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 0 4px var(--canvas);
+    z-index: 1;
+  }
+}
+
+.journey-card {
+  background: var(--surface);
+  border: 1px solid var(--border-dim);
+  border-radius: var(--radius-sm);
+  padding: 2rem 2.25rem;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+
+  &:hover {
+    border-color: var(--border-strong);
+    background: var(--surface-hover);
+  }
+
+  @media (max-width: 640px) {
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+.journey-phase {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.journey-title {
+  scroll-margin-block-start: calc(var(--header-h) + var(--space-2));
+  font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin: 0 0 1rem 0;
+}
+
+.journey-narrative {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin: 0 0 1.5rem 0;
+}
+
+.journey-subheading {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  margin-bottom: 1rem;
+}
+
+.journey-projects {
+  margin-bottom: 1.5rem;
+}
+
+.journey-project-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 800px) {
+  .journey-project-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.journey-project-item {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-dim);
+  border-radius: var(--radius-xs);
+  padding: 1rem 1.15rem;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+/* Featured projects: full width, stronger accent, elevated hierarchy */
+.journey-project-featured {
+  grid-column: 1 / -1;
+  background: linear-gradient(
+    135deg,
+    var(--accent-dim) 0%,
+    var(--surface-subtle) 100%
+  );
+  border-color: var(--accent);
+  border-left: 3px solid var(--accent);
+  padding: 1.5rem 1.65rem;
+
+  .journey-project-name {
+    font-size: 1rem;
+    color: #ffffff;
+  }
+
+  .journey-project-summary {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+  }
+
+  .journey-concept-chip {
+    border-color: var(--accent);
+    color: var(--accent-hover);
+    background: rgba(45, 212, 191, 0.06);
+  }
+}
+
+.journey-project-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.journey-project-name {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-hover);
+}
+
+.journey-repo-link {
+  align-self: center;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+.journey-project-badge {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-hover);
+  background: rgba(45, 212, 191, 0.1);
+  border: 1px solid var(--accent);
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-xs);
+  white-space: nowrap;
+}
+
+.journey-project-summary {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin: 0 0 0.75rem 0;
+}
+
+.journey-concept-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.journey-concept-chip {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-dim);
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--radius-xs);
+  white-space: nowrap;
+}
+
+.journey-stage-list {
+  --stage-marker: clamp(1.75rem, 5vw, 2.25rem);
+  list-style: none;
+  margin: var(--space-4) 0;
+  padding: var(--space-4) 0 0;
+  border-block-start: 1px solid var(--border-dim);
+}
+
+.journey-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--stage-marker) minmax(0, 1fr);
+  column-gap: clamp(0.6rem, 2vw, 1.25rem);
+
+  &:not(:last-child) {
+    padding-block-end: var(--space-5);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block: var(--stage-marker) 0;
+      inset-inline-start: calc(var(--stage-marker) / 2);
+      border-inline-start: 1px solid var(--border-strong);
+    }
+  }
+
+  .journey-concept-chip {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+.journey-stage-number {
+  display: grid;
+  place-items: center;
+  block-size: var(--stage-marker);
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  color: var(--accent-hover);
+  font: 600 0.8rem var(--font-mono);
+}
+
+.journey-stage-title {
+  margin: 0;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.journey-stage-label {
+  display: block;
+  margin-block-end: 0.25rem;
+  font: 600 0.8rem/1.4 var(--font-mono);
+  color: var(--accent-hover);
+}
+
+.journey-stage-narrative {
+  max-inline-size: 68ch;
+  margin: var(--space-1) 0 var(--space-2);
+  color: var(--text-secondary);
+}
+
+.journey-insight {
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--accent-dim);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+}
+
+.journey-insight-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent-hover);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.journey-insight-text {
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  line-height: 1.6;
+  margin: 0;
+  font-style: italic;
+}
+
+.journey-close {
+  margin-top: var(--space-6);
+  text-align: center;
+}
+
+.journey-close-text {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 640px;
+  margin: 0 auto;
+  font-style: italic;
+}
+
+/* ==========================================================================
+   16. REDUCED MOTION PREFERENCE
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

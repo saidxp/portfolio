@@ -16,7 +16,7 @@
     <header class="editorial-header">
       <div class="editorial-grid">
         <div class="grid-col-label">
-          <span class="editorial-meta-label">{{ project.category }} · {{ project.year }}</span>
+          <span class="editorial-meta-label">{{ project.category }}<ng-container *ngIf="project.year"> · {{ project.year }}</ng-container></span>
           <span class="tier-indicator" *ngIf="project.tier === 1">★ MAJOR CASE STUDY</span>
         </div>
         <div class="grid-col-content">
@@ -79,13 +79,10 @@
           <p class="case-study-lead-para">{{ project.problemStatement }}</p>
           <p class="case-study-body-para">{{ project.problem }}</p>
 
-          <div class="case-study-callout-box" style="margin-top: 2rem;">
-            <div class="callout-heading">🛡️ Core Constraints Enforced</div>
+          <div class="case-study-callout-box" style="margin-top: 2rem;" *ngIf="project.constraints?.length">
+            <div class="callout-heading">Core Constraints Enforced</div>
             <ul class="callout-bullets-list">
-              <li>Strict zero-bypass role authorization (Customer cannot settle own claims).</li>
-              <li>Multi-party state machine validation (Deterministic approval path).</li>
-              <li>Declarative ACID transaction boundaries across relational entities.</li>
-              <li>Input DTO immutability and centralized RFC 7807 problem details.</li>
+              <li *ngFor="let constraint of project.constraints">{{ constraint }}</li>
             </ul>
           </div>
         </div>
@@ -106,13 +103,17 @@
           <p class="case-study-lead-para">{{ project.overview }}</p>
           <p class="case-study-body-para">{{ project.solution }}</p>
 
-          <div class="case-study-callout-box" style="margin-top: 2rem;">
-            <div class="callout-heading">⚡ Engineering Highlights</div>
+          <div class="case-study-callout-box" *ngIf="!project.architectureLayers?.length && project.architecture.length">
+            <div class="callout-heading">How the pieces fit</div>
             <ul class="callout-bullets-list">
-              <li>Layered and Clean Architecture with decoupled domain services.</li>
-              <li>Stateless JWT authentication filters and method-level pre-authorization.</li>
-              <li>Declarative &#64;Transactional rollbacks ensuring zero orphan records.</li>
-              <li>Optimistic concurrency control with versioned claim records.</li>
+              <li *ngFor="let part of project.architecture">{{ part }}</li>
+            </ul>
+          </div>
+
+          <div class="case-study-callout-box" style="margin-top: 2rem;" *ngIf="project.highlights?.length">
+            <div class="callout-heading">Engineering Highlights</div>
+            <ul class="callout-bullets-list">
+              <li *ngFor="let highlight of project.highlights">{{ highlight }}</li>
             </ul>
           </div>
         </div>
@@ -235,7 +236,7 @@
       </div>
     </section>
 
-    <div class="editorial-rule"></div>
+    <div class="editorial-rule" *ngIf="project.architectureLayers?.length || project.stateMachine"></div>
 
     <!-- 04 / Important Decisions & Trade-offs -->
     <section class="case-study-section" *ngIf="project.engineeringDecisions.length" aria-labelledby="decisions-heading">
@@ -254,7 +255,7 @@
               <div class="decision-body">
                 <h3 class="decision-title">{{ dec.decision }}</h3>
                 <div class="decision-alt">
-                  <span class="alt-label">Alternative Considered:</span>
+                  <span class="alt-label">Alternative:</span>
                   <span class="alt-val">{{ dec.alternative }}</span>
                 </div>
                 <p class="decision-why">{{ dec.why }}</p>
