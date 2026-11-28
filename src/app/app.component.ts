@@ -137,11 +137,11 @@ import { TechIconComponent } from './visuals/technology-icon.component';
             </div>
             <div class="footer-col">
               <div class="footer-heading">CHANNELS</div>
-              <a href="#" target="_blank" rel="noopener" class="footer-channel-link">
+              <a href="https://github.com/saidxp" target="_blank" rel="noopener" class="footer-channel-link">
                 <tech-icon name="github"></tech-icon>
                 <span>GitHub ↗</span>
               </a>
-              <a href="#" target="_blank" rel="noopener" class="footer-channel-link">
+              <a href="https://www.linkedin.com/in/said-oubaaisse-943617331/" target="_blank" rel="noopener" class="footer-channel-link">
                 <tech-icon name="linkedin"></tech-icon>
                 <span>LinkedIn ↗</span>
               </a>
