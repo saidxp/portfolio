@@ -17,7 +17,7 @@ export interface ContactFormData {
   templateUrl: './contact.component.html'
 })
 export class ContactComponent {
-  primaryEmail = 'aissoulhen@gmail.com';
+  primaryEmail = 'aissoulhcen@gmail.com';
   primaryPhone = '';
 
   copiedEmail = false;
@@ -37,22 +37,22 @@ export class ContactComponent {
   channels = [
     {
       label: 'Email',
-      value: 'aissoulhen@gmail.com',
-      action: 'mailto:aissoulhen@gmail.com',
+      value: this.primaryEmail,
+      action: `mailto:${this.primaryEmail}`,
       icon: 'email',
       copyable: true
     },
     {
       label: 'LinkedIn',
-      value: 'linkedin.com/in/your-profile',
-      action: '#',
+      value: 'linkedin.com/in/said-oubaaisse-943617331',
+      action: 'https://www.linkedin.com/in/said-oubaaisse-943617331/',
       icon: 'linkedin',
       copyable: false
     },
     {
       label: 'GitHub',
-      value: 'github.com/your-username',
-      action: '#',
+      value: 'github.com/saidxp',
+      action: 'https://github.com/saidxp',
       icon: 'github',
       copyable: false
     }

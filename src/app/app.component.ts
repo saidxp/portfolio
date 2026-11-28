@@ -56,13 +56,15 @@ import { TechIconComponent } from './visuals/technology-icon.component';
             <span aria-hidden="true">&#64;</span>
           </a>
           <a
-            routerLink="/contact"
+            href="assets/SAID_OUBAAISSE_CV.pdf"
+            download="SAID_OUBAAISSE_CV.pdf"
             class="header-resume-btn"
-            id="nav-contact-action"
-            aria-label="Contact Said Oubaaisse"
+            id="nav-cv-download"
+            aria-label="Download CV (PDF)"
+            title="Download CV (PDF)"
           >
-            <span>Contact</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            <span>CV</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"></path></svg>
           </a>
 
           <!-- Mobile Hamburger Toggle -->

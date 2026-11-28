@@ -27,6 +27,11 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "SAID_OUBAAISSE_CV.pdf",
+                "input": ".",
+                "output": "/assets/"
               }
             ],
             "styles": [

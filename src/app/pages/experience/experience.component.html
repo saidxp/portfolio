@@ -43,7 +43,10 @@
 
         <!-- Spine node + era -->
         <div class="journey-milestone-head">
-          <span class="journey-era">{{ milestone.era }}</span>
+          <a *ngIf="milestone.id === 'go-foundations'; else plainEra"
+             href="https://01edu.ai/" target="_blank" rel="noopener noreferrer"
+             class="journey-era !underline underline-offset-4" aria-label="01-EDU (opens in a new tab)">{{ milestone.era }}</a>
+          <ng-template #plainEra><span class="journey-era">{{ milestone.era }}</span></ng-template>
           <span class="journey-node" aria-hidden="true"></span>
         </div>
 
