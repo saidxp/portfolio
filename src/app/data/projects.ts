@@ -79,7 +79,7 @@ export interface Project {
   highlights?: string[];
 
   // Links & Docs
-  github?: string;
+  github: string;
   live?: string;
   srsDoc?: string;
 }
@@ -91,6 +91,7 @@ interface PortfolioProject extends Project {
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: 'go-nextjs-social-network',
+    github: 'https://github.com/saidxp/social-network',
     topics: ['backend', 'fullstack', 'realtime'],
     title: 'Go / Next.js Social Network',
     subtitle: 'Concurrent Microservices Platform with Real-Time Communication',
@@ -266,6 +267,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'java-angular-blog',
+    github: 'https://github.com/saidxp/01-BLOG/',
     topics: ['backend', 'fullstack', 'realtime'],
     title: 'Java / Spring Boot Blog Platform',
     subtitle: 'Secure Full-Stack Publishing and Moderation System',
@@ -434,6 +436,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'real-time-forum',
+    github: 'https://github.com/saidxp/real-time-forum',
     title: 'Real-Time Forum',
     subtitle: 'Public discussions and private messaging',
     category: 'Full-Stack & Real-Time',
@@ -469,6 +472,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'bomberman-dom',
+    github: 'https://github.com/saidxp/Bomberman-DOM',
     title: 'Bomberman DOM',
     subtitle: 'A multiplayer browser game on an HTML board',
     category: 'Real-Time Multiplayer',
@@ -503,6 +507,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'make-your-game',
+    github: 'https://github.com/saidxp/make-your-game',
     title: 'Bomberman — Single Player',
     subtitle: 'Make Your Game: ten timed levels in the browser',
     category: 'Browser Game Development',
@@ -537,6 +542,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'mini-framework',
+    github: 'https://github.com/saidxp/mini-framework',
     title: 'Mini Framework',
     subtitle: 'From a state change to a DOM update',
     category: 'Frontend Engineering',
@@ -571,6 +577,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'net-cat',
+    github: 'https://github.com/saidxp/net-cat',
     title: 'Net-Cat',
     subtitle: 'Two chat rooms over raw TCP',
     category: 'Systems & Networking',
@@ -605,6 +612,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'forum',
+    github: 'https://github.com/saidxp/forum',
     title: 'Forum — Go Templates',
     subtitle: 'A server-rendered discussion forum',
     category: 'Go Web Development',
@@ -639,6 +647,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'graphql',
+    github: 'https://github.com/saidxp/graphql',
     title: 'GraphQL Profile Dashboard',
     subtitle: 'A visual progress report for Zone01 Oujda students',
     category: 'Frontend & Data Visualization',

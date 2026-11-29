@@ -88,8 +88,9 @@
           </a>
           
           <div class="flashcard-links-secondary">
-            <a *ngIf="p.github" [href]="p.github" target="_blank" rel="noopener noreferrer" class="flashcard-subtle-link">
-              <span>Source Code ↗</span>
+            <a [href]="p.github" target="_blank" rel="noopener noreferrer" class="flashcard-subtle-link"
+               [attr.aria-label]="'See Source Code for ' + p.title + ' on GitHub (opens in a new tab)'">
+              See Source Code <span aria-hidden="true">↗</span>
             </a>
             <a *ngIf="p.live" [href]="p.live" target="_blank" rel="noopener noreferrer" class="flashcard-subtle-link">
               <span>Live Demo ↗</span>

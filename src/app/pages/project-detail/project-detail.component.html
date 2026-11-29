@@ -31,9 +31,10 @@
           </div>
 
           <div class="case-study-links-row">
-            <a *ngIf="project.github" [href]="project.github" target="_blank" rel="noopener noreferrer" class="editorial-btn-outline" [attr.aria-label]="project.title + ' repository'">
-              <span>Source Repository</span>
-              <span class="action-arrow">↗</span>
+            <a [href]="project.github" target="_blank" rel="noopener noreferrer" class="editorial-btn-outline"
+               [attr.aria-label]="'See Source Code for ' + project.title + ' on GitHub (opens in a new tab)'">
+              <span>See Source Code</span>
+              <span class="action-arrow" aria-hidden="true">↗</span>
             </a>
             <a *ngIf="project.live" [href]="project.live" target="_blank" rel="noopener noreferrer" class="editorial-btn-primary" [attr.aria-label]="project.title + ' live demo'">
               <span>Live Application</span>
