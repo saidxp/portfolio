@@ -42,9 +42,25 @@ export class SkillsComponent {
       ]
     },
     {
+      category: 'JAVA & SPRING',
+      description: 'How I built the 01-Blog backend, from handling a request to saving a post and notifying a reader.',
+      items: [
+        { name: 'Spring Boot', note: 'Package the API as a runnable JAR and configure it with application properties.' },
+        { name: 'Spring Core', note: 'Use constructor injection to give services their repositories and notification publishers.' },
+        { name: 'Spring MVC', note: 'Handle login and registration in REST controllers; validate incoming requests with Jakarta Bean Validation.' },
+        { name: 'Spring Security', note: 'Authenticate requests with JWTs and restrict moderation actions to admins.' },
+        { name: 'Spring Data JPA', note: 'Page through posts from followed authors with a JPQL query; group related writes with @Transactional.' },
+        { name: 'Spring WebSocket', note: 'Send live notifications to individual users over STOMP queues.' },
+        { name: 'Spring Boot Test', note: 'Use @SpringBootTest to check that the application context loads.' },
+        { name: 'Apache Tomcat', note: 'Serve the API with the servlet container embedded in Spring Boot, without a separate server installation.' }
+      ]
+    },
+    {
       category: 'FRONTEND',
       description: 'What I use to turn backend data into a browser interface.',
       items: [
+        { name: 'React', note: 'Use hooks and Context to share sign-in state and update chat messages in Social Network.' },
+        { name: 'Next.js', note: 'Use the App Router for profiles, group pages, and chat in Social Network.' },
         { name: 'Angular', note: 'Standalone components, lazy routes, typed data models — this portfolio, 01-Blog' },
         { name: 'Go html/template', note: 'Server-rendered HTML from SQLite rows — Forum' },
         { name: 'Vanilla JavaScript', note: 'SPA routing, chat clients, and a game loop — Real-Time Forum, Make Your Game' },
@@ -54,8 +70,10 @@ export class SkillsComponent {
     },
     {
       category: 'DATABASES',
-      description: 'Storage I have used to persist real application state.',
+      description: 'How I store application data and keep database schemas in sync with the code.',
       items: [
+        { name: 'Hibernate / JPA', note: 'Map posts and their authors to PostgreSQL tables in 01-Blog.' },
+        { name: 'Flyway', note: 'Version the 01-Blog schema with SQL migrations so each environment applies the same changes in order.' },
         { name: 'SQLite', note: 'Embedded storage for Forum, Real-Time Forum, and Net-Cat transcripts' },
         { name: 'PostgreSQL', note: 'Relational schema, constraints, and migrations — 01-Blog' },
         { name: 'SQL Query Design', note: 'Paginated chat history, ownership checks, and join-based feeds' }
@@ -88,6 +106,7 @@ export class SkillsComponent {
       category: 'CURRENT FOCUS',
       description: 'What I am actively deepening as I apply for Go backend roles.',
       items: [
+        { name: 'AWS', note: 'Studying EC2 for compute, S3 for object storage, RDS for managed databases, and IAM for access control.' },
         { name: 'Concurrent Go Services', note: 'Goroutine scheduling, channel coordination, and bounded admission' },
         { name: 'Distributed Architecture', note: 'Service boundaries, shared nothing, and request lifecycle — Social Network' },
         { name: 'Algorithms in C', note: 'Pathfinding and graph problems — Lem-in' }
