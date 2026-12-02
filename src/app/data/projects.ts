@@ -95,7 +95,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     topics: ['backend', 'fullstack', 'realtime'],
     title: 'Go / Next.js Social Network',
     subtitle: 'Concurrent Microservices Platform with Real-Time Communication',
-    category: 'Go Backend & Full-Stack',
+    category: 'Full-Stack Platform',
     year: 'Current',
     tier: 1,
     featured: true,

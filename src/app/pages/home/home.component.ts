@@ -15,7 +15,7 @@ export class HomeComponent implements OnInit {
   supportingProject: Project | null = null;
 
   currentFocus: string[] = [
-    'Go Backend Development',
+    'Full-Stack Web Development',
     'Java & Spring Boot',
     'Angular & TypeScript',
     'REST APIs & WebSockets',
@@ -27,6 +27,6 @@ export class HomeComponent implements OnInit {
 
   ngOnInit(): void {
     this.featuredProject = PROJECTS.find(p => p.id === 'go-nextjs-social-network') || null;
-    this.supportingProject = null;
+    this.supportingProject = PROJECTS.find(p => p.id === 'java-angular-blog') || null;
   }
 }

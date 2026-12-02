@@ -31,7 +31,7 @@ import { TechIconComponent } from './visuals/technology-icon.component';
           </div>
           <div class="header-brand-text-group">
             <span class="header-brand-name">Said Oubaaisse</span>
-            <span class="header-brand-role">Go Backend · Full-Stack</span>
+            <span class="header-brand-role">Full-Stack Software Engineer</span>
           </div>
         </a>
 

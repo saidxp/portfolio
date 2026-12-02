@@ -4,7 +4,7 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./pages/home/home.component').then(m => m.HomeComponent),
-    title: 'Said Oubaaisse — Go Backend Developer'
+    title: 'Said Oubaaisse — Software Engineer'
   },
   {
     path: 'projects',

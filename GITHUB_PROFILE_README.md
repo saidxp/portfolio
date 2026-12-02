@@ -1,6 +1,6 @@
 # Said Oubaaisse
 
-**Go Backend & Full-Stack Developer · Rabat, Morocco**
+**Full-Stack Software Engineer · Rabat, Morocco**
 
 I'm a self-taught software engineer with about two years of hands-on project work through the [01-EDU](https://01edu.ai/) curriculum at Zone01 Oujda. I like tracing what happens after someone clicks a button: how the request reaches the backend, what gets saved, and what the user sees if something goes wrong.
 
@@ -22,6 +22,6 @@ I've also used C and Rust in systems programming projects. My current focus is G
 
 ## Get in touch
 
-I'm open to Go backend and full-stack roles. If you're working on a problem where I could contribute, I'd like to hear about it.
+I'm open to full-stack and software engineering roles. If you're working on a problem where I could contribute, I'd like to hear about it.
 
 [Portfolio source](https://github.com/saidxp/portfolio) · [LinkedIn](https://www.linkedin.com/in/said-oubaaisse-943617331/) · [Email](mailto:aissoulhcen@gmail.com)

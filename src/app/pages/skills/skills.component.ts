@@ -104,7 +104,7 @@ export class SkillsComponent {
     },
     {
       category: 'CURRENT FOCUS',
-      description: 'What I am actively deepening as I apply for Go backend roles.',
+      description: 'What I am actively deepening as I apply for software engineering roles.',
       items: [
         { name: 'AWS', note: 'Studying EC2 for compute, S3 for object storage, RDS for managed databases, and IAM for access control.' },
         { name: 'Concurrent Go Services', note: 'Goroutine scheduling, channel coordination, and bounded admission' },
